@@ -1,4 +1,4 @@
-# Changelog — osaurus.search
+# Changelog — noma.search
 
 ## 2.0.0
 
@@ -28,7 +28,7 @@
   ```
 
 - Plugin description corrected to reflect actual behavior: DuckDuckGo / Brave / Bing scraping cascade by default, optional API backends.
-- Plugin display name dropped the `"Osaurus "` prefix; authors set to `["Osaurus Team"]`.
+- Plugin display name dropped the `"Noma "` prefix; authors set to `["Noma Team"]`.
 
 ### Fixed
 

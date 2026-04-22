@@ -2,24 +2,24 @@
 import PackageDescription
 
 let package = Package(
-    name: "OsaurusBrowser",
+    name: "NomaBrowser",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "OsaurusBrowser", type: .dynamic, targets: ["OsaurusBrowser"])
+        .library(name: "NomaBrowser", type: .dynamic, targets: ["NomaBrowser"])
     ],
     targets: [
         .target(
-            name: "OsaurusBrowser",
-            path: "Sources/OsaurusBrowser",
+            name: "NomaBrowser",
+            path: "Sources/NomaBrowser",
             linkerSettings: [
                 .linkedFramework("WebKit"),
                 .linkedFramework("AppKit"),
             ]
         ),
         .testTarget(
-            name: "OsaurusBrowserTests",
-            dependencies: ["OsaurusBrowser"],
-            path: "Tests/OsaurusBrowserTests",
+            name: "NomaBrowserTests",
+            dependencies: ["NomaBrowser"],
+            path: "Tests/NomaBrowserTests",
             resources: [.copy("Fixtures")]
         ),
     ]

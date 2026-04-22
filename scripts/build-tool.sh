@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Build and package Osaurus plugins
+# Build and package Noma plugins
 #
 # Usage:
 #   ./scripts/build-tool.sh <tool-name>     Build a single tool
@@ -129,7 +129,7 @@ build_tool() {
 
     if [ -z "$product_name" ]; then
         # Fallback: derive from directory name
-        product_name="Osaurus$(echo "$tool_name" | sed 's/.*/\u&/')"
+        product_name="Noma$(echo "$tool_name" | sed 's/.*/\u&/')"
     fi
 
     echo "Product name: $product_name"
@@ -196,7 +196,7 @@ build_tool() {
     local size=$(stat -f%z "$zip_path" 2>/dev/null || stat --printf="%s" "$zip_path")
 
     # Keep staging directory with dylib for manifest extraction
-    # Can be used with: osaurus manifest extract build/<tool>/staging/*.dylib
+    # Can be used with: noma manifest extract build/<tool>/staging/*.dylib
 
     # Write build info
     cat > "$build_output/build-info.json" <<EOF

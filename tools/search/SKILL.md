@@ -1,8 +1,8 @@
 ---
-name: osaurus-search
+name: noma-search
 description: Teaches the agent how to use the web search tools — DuckDuckGo / Brave / Bing scraping by default, optional API backends (Tavily, Brave Search API, Serper, Google CSE, Kagi, You.com).
 metadata:
-  author: Osaurus
+  author: Noma
   version: "2.0.0"
 ---
 
@@ -13,12 +13,12 @@ Web search for grounding. Free by default (HTML scraping with engine cascade), u
 ## When to use
 
 - The user asks a factual question that needs current information.
-- You need URLs to feed to `osaurus.fetch.fetch_html` for grounded research.
+- You need URLs to feed to `noma.fetch.fetch_html` for grounded research.
 - The user wants news (`search_news`), images (`search_images`), or a quick grounded answer (`search_and_extract`).
 
 ## When NOT to use
 
-- Reading a *known* URL — go straight to `osaurus.fetch.fetch_html`.
+- Reading a *known* URL — go straight to `noma.fetch.fetch_html`.
 - Querying the user's own files — use the host's working-folder search.
 - Real-time stock/weather data — those usually want a dedicated API.
 

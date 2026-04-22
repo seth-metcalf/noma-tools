@@ -1,0 +1,91 @@
+{
+  "plugin_id": "noma.fetch",
+  "name": "Fetch",
+  "description": "HTTP client with SSRF protection, response size limits, and Readability-style HTML extraction.",
+  "homepage": "https://github.com/noma-ai/noma-tools",
+  "license": "MIT",
+  "authors": [
+    "Noma Team"
+  ],
+  "capabilities": {
+    "tools": [
+      {
+        "name": "fetch",
+        "description": "Send any HTTP request and return status, headers, body, final URL, redirect chain, and protocol version. SSRF guard blocks private/loopback/link-local/metadata IPs by default."
+      },
+      {
+        "name": "fetch_json",
+        "description": "GET/POST a URL and return parsed JSON. Sets Accept: application/json automatically. If the body isn't valid JSON, data.json is null and data.body holds the raw text."
+      },
+      {
+        "name": "fetch_html",
+        "description": "Fetch an HTML page and extract its main content as Markdown. Returns title, byline, excerpt, lang, markdown, word_count. Set extract='raw' to return the full HTML, or extract='text' for plain text."
+      },
+      {
+        "name": "download",
+        "description": "Download a file into ~/Downloads. Filename must be a plain name (no path separators, no '..', no leading '.' or '~'). Resolved path is verified to stay under ~/Downloads."
+      }
+    ],
+    "skills": [
+      {
+        "name": "noma-fetch",
+        "description": "Teaches the agent how to use the HTTP fetch tools — JSON APIs, Readability HTML extraction, file downloads, with built-in SSRF and size limits."
+      }
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.0.2",
+      "release_date": "2025-11-30",
+      "artifacts": [
+        {
+          "os": "macos",
+          "arch": "arm64",
+          "url": "https://github.com/noma-ai/noma-tools/releases/download/fetch-1.0.2/noma.fetch-1.0.2.zip",
+          "sha256": "8110ad611667acfe24bc9b8130a5bbd0b13b67c3753ef515eaa468875da6d7f1",
+          "size": 43874,
+          "minisign": {
+            "signature": "untrusted comment: signature from minisign secret key\nRWTmCafy0+6ViRqCeT1Qa7dSIcfau9ZiBBUQ0vCbTM3FN1ETgl23W3VaXw2fHLPsqEyvSQQQN24lSocZlaNajs1bMpEmDeYluQE=\ntrusted comment: file:noma.fetch-1.0.2.zip\noE6/v9SWAIHuInB+oa8v6RemU13+kgmvlH4Q1gZSkJAP5iBveW3v3xQQLnIGdF0YzqYq6KCIRfCzlQPVDx9sAA==\n"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "release_date": "2025-11-30",
+      "artifacts": [
+        {
+          "os": "macos",
+          "arch": "arm64",
+          "url": "https://github.com/noma-ai/noma-tools/releases/download/fetch-1.0.1/noma.fetch-1.0.1.zip",
+          "sha256": "bb5738cd383924fcba563a755fa1ca5fae7b8170aafdb46b9f5a103ab512294b",
+          "size": 38736,
+          "minisign": {
+            "signature": "untrusted comment: signature from minisign secret key\nRWTmCafy0+6ViQFk45br/CotUovYv0zGG5R6F0EcGwcVFWMmI1dPeKjdEitVrwW3YaWiavOYR/FBkYcAO3V7B7p/wznxTbEfvgA=\ntrusted comment: file:noma.fetch-1.0.1.zip\nzK0R5jeKNI+M1ykhfQCZhDnVHs7iQ61UTACDsBmGBF3awDkhq/TVa7u2fp09S71YBlovwD5UwF2/skZTyC2zBw==\n"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "release_date": "2025-11-25",
+      "artifacts": [
+        {
+          "os": "macos",
+          "arch": "arm64",
+          "url": "https://github.com/noma-ai/noma-tools/releases/download/fetch-1.0.0/noma.fetch-1.0.0.zip",
+          "sha256": "90c3f5220675591690d7227cd66d209dd320240c68f6b3d4945dddc16e8827d7",
+          "size": 38450,
+          "minisign": {
+            "signature": "untrusted comment: signature from minisign secret key\nRWTmCafy0+6VifTdb1JPO1BDo++9JM3yWYXL+SfjmElvzdDxQqzLI0R17k3+YcsiP1qimFQ7eWeg2ntxFtpxJmdKpQF0Ux1JfQQ=\ntrusted comment: file:noma.fetch-1.0.0.zip\nqR65B7a7z6airMA9bQS8yh8wnRvw8LAwHHff98y4rdkwmu5IbjMnnkxpRWwYuVquu7WelAqsS33ZL1k4dRdgBw==\n"
+          }
+        }
+      ]
+    }
+  ],
+  "public_keys": {
+    "minisign": "RWTmCafy0+6ViS/ZFdYN+4v3ATECbUamgj4WDgGz7R2/DD1UEHp1eXwt"
+  },
+  "min_macos": "13.0",
+  "min_noma": "0.5.0"
+}

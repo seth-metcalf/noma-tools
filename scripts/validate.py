@@ -96,16 +96,16 @@ def validate_minisign_signature(minisign_obj, context):
 # One-time key rotation (2026-04): the org-wide minisign keypair was rotated,
 # but the four plugins built in this repo were left registered against the
 # previous key. This allowlist permits a single rotation PR to update their
-# `public_keys.minisign`. The host (Osaurus) recovers automatically via the
+# `public_keys.minisign`. The host (Noma) recovers automatically via the
 # TOFU code in PluginInstallManager when it sees the registry key change.
 #
 # REMOVE THIS ALLOWLIST IN A FOLLOW-UP PR IMMEDIATELY AFTER THE ROTATION
 # LANDS, so the immutability check applies to all plugins again.
 KEY_ROTATION_ALLOWLIST = {
-    "osaurus.browser",
-    "osaurus.fetch",
-    "osaurus.search",
-    "osaurus.time",
+    "noma.browser",
+    "noma.fetch",
+    "noma.search",
+    "noma.time",
 }
 
 
@@ -184,7 +184,7 @@ def verify_artifact_signature(artifact, public_key, context):
     signature = artifact["minisign"]["signature"]
     
     # Create temporary directory for verification
-    tmpdir = tempfile.mkdtemp(prefix="osaurus_verify_")
+    tmpdir = tempfile.mkdtemp(prefix="noma_verify_")
     try:
         # Download artifact
         artifact_path = os.path.join(tmpdir, "artifact.zip")
@@ -437,9 +437,9 @@ def validate_version(entry, context, public_key=None, verify_signatures=False):
     # Check requirements if present
     if "requires" in entry:
         reqs = entry["requires"]
-        if "osaurus_min_version" in reqs:
-            if not validate_semver(reqs["osaurus_min_version"]):
-                 print(f"Error in {context}: Invalid osaurus_min_version '{reqs['osaurus_min_version']}'")
+        if "noma_min_version" in reqs:
+            if not validate_semver(reqs["noma_min_version"]):
+                 print(f"Error in {context}: Invalid noma_min_version '{reqs['noma_min_version']}'")
                  valid = False
                  
     return valid
@@ -476,7 +476,7 @@ def validate_plugin_file(filepath, seen_ids):
         return False
 
     if not re.match(r"^[a-z0-9]+(\.[a-z0-9_-]+)+$", plugin_id):
-        print(f"Error: plugin_id '{plugin_id}' must be in dot-separated format (e.g., osaurus.time, osaurus.macos-use)")
+        print(f"Error: plugin_id '{plugin_id}' must be in dot-separated format (e.g., noma.time, noma.macos-use)")
         return False
 
     # Unique Constraint: Ensure no duplicate plugin_ids (case-insensitive)

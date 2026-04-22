@@ -1,4 +1,4 @@
-# Changelog — osaurus.browser
+# Changelog — noma.browser
 
 ## 2.0.0
 
@@ -24,7 +24,7 @@
   ```
 
 - The **legacy** tools (`browser_navigate`, `browser_snapshot`, `browser_click`, `browser_type`, `browser_select`, `browser_hover`, `browser_scroll`, `browser_do`, `browser_press_key`, `browser_wait_for`, `browser_screenshot`, `browser_execute_script`) keep their existing plain-text snapshot output for back-compat with the existing test suite. They will move to the standard envelope in a future minor release.
-- Plugin display name dropped the `"Osaurus "` prefix; authors set to `["Osaurus Team"]`.
+- Plugin display name dropped the `"Noma "` prefix; authors set to `["Noma Team"]`.
 - Description rewritten to reflect the broader feature set.
 
 ### Fixed

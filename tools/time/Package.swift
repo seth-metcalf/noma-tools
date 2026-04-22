@@ -2,20 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "OsaurusTime",
+    name: "NomaTime",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "OsaurusTime", type: .dynamic, targets: ["OsaurusTime"])
+        .library(name: "NomaTime", type: .dynamic, targets: ["NomaTime"])
     ],
     targets: [
         .target(
-            name: "OsaurusTime",
-            path: "Sources/OsaurusTime"
+            name: "NomaTime",
+            path: "Sources/NomaTime"
         ),
         .testTarget(
-            name: "OsaurusTimeTests",
-            dependencies: ["OsaurusTime"],
-            path: "Tests/OsaurusTimeTests"
+            name: "NomaTimeTests",
+            dependencies: ["NomaTime"],
+            path: "Tests/NomaTimeTests"
         ),
     ]
 )

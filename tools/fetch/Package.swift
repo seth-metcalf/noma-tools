@@ -2,20 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "OsaurusFetch",
+    name: "NomaFetch",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "OsaurusFetch", type: .dynamic, targets: ["OsaurusFetch"])
+        .library(name: "NomaFetch", type: .dynamic, targets: ["NomaFetch"])
     ],
     targets: [
         .target(
-            name: "OsaurusFetch",
-            path: "Sources/OsaurusFetch"
+            name: "NomaFetch",
+            path: "Sources/NomaFetch"
         ),
         .testTarget(
-            name: "OsaurusFetchTests",
-            dependencies: ["OsaurusFetch"],
-            path: "Tests/OsaurusFetchTests"
+            name: "NomaFetchTests",
+            dependencies: ["NomaFetch"],
+            path: "Tests/NomaFetchTests"
         ),
     ]
 )

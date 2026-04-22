@@ -1,6 +1,6 @@
 name: Build Plugin (Reusable)
 
-# Reusable workflow for building, signing, and releasing Osaurus plugins.
+# Reusable workflow for building, signing, and releasing Noma plugins.
 # Zero inputs required - everything is extracted from get_manifest().
 #
 # External plugin repositories call this workflow to:
@@ -8,7 +8,7 @@ name: Build Plugin (Reusable)
 # 2. Auto-detect the dylib and extract manifest (plugin_id, name, etc.)
 # 3. Package and sign the artifact (includes v2 assets: SKILL.md, README.md, CHANGELOG.md, web/)
 # 4. Create a GitHub Release
-# 5. Submit a PR to the osaurus-tools registry (with v2 capabilities: routes, docs)
+# 5. Submit a PR to the noma-tools registry (with v2 capabilities: routes, docs)
 #
 # Note: Data is passed between jobs via artifacts to avoid GitHub Actions
 # blocking outputs that contain secret substrings.
@@ -79,15 +79,15 @@ jobs:
           fi
           echo "dylib=$DYLIB" >> $GITHUB_OUTPUT
 
-      - name: Install Osaurus CLI
+      - name: Install Noma CLI
         run: |
           brew update
-          brew install --cask osaurus
+          brew install --cask noma
 
       - name: Extract manifest from dylib
         id: extract
         run: |
-          MANIFEST=$(osaurus manifest extract "${{ steps.find.outputs.dylib }}")
+          MANIFEST=$(noma manifest extract "${{ steps.find.outputs.dylib }}")
 
           echo "$MANIFEST" | jq . > /dev/null || {
             echo "::error::Invalid JSON from manifest extraction"
@@ -265,7 +265,7 @@ jobs:
           LICENSE=$(echo "$MANIFEST" | jq -r '.license // "MIT"')
           AUTHORS=$(echo "$MANIFEST" | jq -c '.authors // ["${{ github.repository_owner }}"]')
           MIN_MACOS=$(echo "$MANIFEST" | jq -r '.min_macos // "13.0"')
-          MIN_OSAURUS=$(echo "$MANIFEST" | jq -r '.min_osaurus // "0.5.0"')
+          MIN_NOMA=$(echo "$MANIFEST" | jq -r '.min_noma // "0.5.0"')
           TOOLS=$(echo "$MANIFEST" | jq -c '[.capabilities.tools // [] | .[] | {name: .id, description: .description}]')
 
           # Read skills metadata (from SKILL.md detection)
@@ -333,7 +333,7 @@ jobs:
             --argjson capabilities "$CAPABILITIES" \
             --arg minisign_pubkey "$MINISIGN_PUBLIC_KEY" \
             --arg min_macos "$MIN_MACOS" \
-            --arg min_osaurus "$MIN_OSAURUS" \
+            --arg min_noma "$MIN_NOMA" \
             --arg version "${{ needs.build.outputs.version }}" \
             --arg release_date "$(date -u +%Y-%m-%d)" \
             --arg url "$ARTIFACT_URL" \
@@ -350,7 +350,7 @@ jobs:
               authors: $authors,
               capabilities: $capabilities,
               public_keys: { minisign: $minisign_pubkey },
-              requires: { min_macos: $min_macos, osaurus_min_version: $min_osaurus },
+              requires: { min_macos: $min_macos, noma_min_version: $min_noma },
               versions: [{
                 version: $version,
                 release_date: $release_date,
@@ -387,13 +387,13 @@ jobs:
           OWNER="${{ github.repository_owner }}"
           BRANCH="plugin/${PLUGIN_ID}-${VERSION}"
 
-          gh repo fork osaurus-ai/osaurus-tools --clone=false || true
+          gh repo fork noma-ai/noma-tools --clone=false || true
           sleep 3
 
-          git clone "https://x-access-token:${GH_TOKEN}@github.com/${OWNER}/osaurus-tools.git" /tmp/registry
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${OWNER}/noma-tools.git" /tmp/registry
           cd /tmp/registry
 
-          git remote add upstream https://github.com/osaurus-ai/osaurus-tools.git
+          git remote add upstream https://github.com/noma-ai/noma-tools.git
           git fetch upstream
           git checkout -B master upstream/master
           git push origin master --force
@@ -434,7 +434,7 @@ jobs:
             > /tmp/pr-body.md
 
           gh pr create \
-            --repo osaurus-ai/osaurus-tools \
+            --repo noma-ai/noma-tools \
             --head "${OWNER}:${BRANCH}" \
             --title "Add ${PLUGIN_ID} v${VERSION}" \
             --body-file /tmp/pr-body.md

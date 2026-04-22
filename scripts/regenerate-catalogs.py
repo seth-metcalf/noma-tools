@@ -2,19 +2,19 @@
 # Regenerate plugins/<plugin_id>.json catalog entries from the embedded
 # get_manifest() JSON literal in each tool's Plugin.swift.
 #
-# The catalog files in `plugins/` are the Osaurus plugin registry. They mix
+# The catalog files in `plugins/` are the Noma plugin registry. They mix
 # two concerns:
 #
 #   * Discovery metadata (name, description, authors, capabilities) — must
 #     stay in sync with what the dylib actually advertises via
-#     `osaurus_plugin_entry`.
+#     `noma_plugin_entry`.
 #   * Distribution metadata (homepage, license, versions[], public_keys,
 #     docs, skill) — owned by the registry and must NOT be derived from
 #     the dylib.
 #
 # This script reads tools/<tool>/Sources/*/Plugin.swift, extracts the
 # `let manifest = ...` triple-quoted JSON literal, parses it, and writes
-# the discovery fields back into plugins/osaurus.<id>.json while
+# the discovery fields back into plugins/noma.<id>.json while
 # preserving all distribution-only fields exactly as they were.
 #
 # Usage:
@@ -50,7 +50,7 @@ DISCOVERY_FIELDS = (
     "authors",
     "license",
     "min_macos",
-    "min_osaurus",
+    "min_noma",
     "capabilities",
     "secrets",
 )

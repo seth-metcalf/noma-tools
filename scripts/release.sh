@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Create release tags for Osaurus plugins
+# Create release tags for Noma plugins
 #
 # Usage:
 #   ./scripts/release.sh <tool-name> [version]   Release a single tool

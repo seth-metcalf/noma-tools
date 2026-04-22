@@ -139,16 +139,16 @@ jobs:
           echo "tool_dir=$TOOL_DIR" >> $GITHUB_OUTPUT
           echo "Found dylib: $DYLIB"
 
-      - name: Install Osaurus CLI
+      - name: Install Noma CLI
         run: |
           brew update
-          brew install --cask osaurus
+          brew install --cask noma
 
       - name: Extract manifest from dylib
         id: extract
         run: |
           DYLIB="${{ steps.build.outputs.dylib }}"
-          MANIFEST=$(osaurus manifest extract "$DYLIB")
+          MANIFEST=$(noma manifest extract "$DYLIB")
 
           # Validate JSON
           echo "$MANIFEST" | jq . > /dev/null || {
@@ -259,8 +259,8 @@ jobs:
           # Write secret key to temp file
           echo "$MINISIGN_SECRET_KEY" > $RUNNER_TEMP/minisign.key
 
-          # Sign the zip using legacy format (-l) for compatibility with Osaurus
-          # Modern minisign uses "ED" algorithm ID, but Osaurus expects "Ed" (legacy format)
+          # Sign the zip using legacy format (-l) for compatibility with Noma
+          # Modern minisign uses "ED" algorithm ID, but Noma expects "Ed" (legacy format)
           cd "build/$TOOL"
           echo "=== Signing $ARTIFACT (legacy format) ==="
           echo "Command: minisign -Slm $ARTIFACT -s <keyfile> -x ${ARTIFACT}.minisig"
@@ -347,7 +347,7 @@ jobs:
             ### Installation
 
             ```bash
-            osaurus tools install ${{ needs.build.outputs.plugin_id }}
+            noma tools install ${{ needs.build.outputs.plugin_id }}
             ```
 
             ### Artifact Details
@@ -359,7 +359,7 @@ jobs:
 
             ### Manual Installation
 
-            Download the zip file and extract to your Osaurus tools directory.
+            Download the zip file and extract to your Noma tools directory.
           files: |
             ./release/${{ needs.build.outputs.artifact_name }}
             ./release/${{ needs.build.outputs.artifact_name }}.minisig
@@ -415,7 +415,7 @@ jobs:
           LICENSE=$(echo "$MANIFEST" | jq -r '.license // "MIT"')
           AUTHORS=$(echo "$MANIFEST" | jq -c '.authors // ["Dinoki Labs"]')
           MIN_MACOS=$(echo "$MANIFEST" | jq -r '.min_macos // "13.0"')
-          MIN_OSAURUS=$(echo "$MANIFEST" | jq -r '.min_osaurus // "0.5.0"')
+          MIN_NOMA=$(echo "$MANIFEST" | jq -r '.min_noma // "0.5.0"')
           TOOLS=$(echo "$MANIFEST" | jq -c '[.capabilities.tools // [] | .[] | {name: .id, description: .description}]')
 
           # Extract v2 routes from manifest (if present)
@@ -487,7 +487,7 @@ jobs:
             --argjson capabilities "$CAPABILITIES" \
             --arg minisign_pubkey "$MINISIGN_PUBLIC_KEY" \
             --arg min_macos "$MIN_MACOS" \
-            --arg min_osaurus "$MIN_OSAURUS" \
+            --arg min_noma "$MIN_NOMA" \
             --arg version "$VERSION" \
             --arg release_date "$(date -u +%Y-%m-%d)" \
             --arg url "$DOWNLOAD_URL" \
@@ -505,7 +505,7 @@ jobs:
               authors: $authors,
               capabilities: $capabilities,
               public_keys: { minisign: $minisign_pubkey },
-              requires: { min_macos: $min_macos, osaurus_min_version: $min_osaurus },
+              requires: { min_macos: $min_macos, noma_min_version: $min_noma },
               versions: [{
                 version: $version,
                 release_date: $release_date,

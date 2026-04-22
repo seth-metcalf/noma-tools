@@ -1,4 +1,4 @@
-# Changelog — osaurus.time
+# Changelog — noma.time
 
 ## 2.0.0
 
@@ -24,7 +24,7 @@
 - `format_date` finally accepts the `date` string parameter its description always claimed (in addition to `timestamp`).
 - `format_date` `relative` mode now defaults to `en_US_POSIX` locale for stable English output. Override via `locale: "en_US"` etc.
 - `format_date` adds `unix` and `date` format aliases.
-- Plugin display name dropped the `"Osaurus "` prefix; authors set to `["Osaurus Team"]`.
+- Plugin display name dropped the `"Noma "` prefix; authors set to `["Noma Team"]`.
 
 ### Fixed
 

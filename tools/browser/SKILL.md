@@ -1,12 +1,12 @@
 ---
-name: osaurus-browser
+name: noma-browser
 description: Teaches the agent how to use the headless browser tools — refs, batching, detail levels, console/network inspection, dialogs, viewport/UA, cookies, and lock/unlock for multi-agent safety.
 metadata:
-  author: Osaurus
+  author: Noma
   version: "2.0.0"
 ---
 
-# Osaurus Browser
+# Noma Browser
 
 Headless browser automation via element refs. Every action returns a page snapshot automatically — you rarely need to call `browser_snapshot` separately.
 

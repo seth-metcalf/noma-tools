@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the official Osaurus core tools and registry. Per-plugin
+All notable changes to the official Noma core tools and registry. Per-plugin
 release notes live in each tool's own `tools/<tool>/CHANGELOG.md`.
 
 ## 2.0.0 — Coordinated core-tools overhaul
@@ -10,12 +10,12 @@ actually needs and what the host app already provides.
 
 ### Removed
 
-- **`osaurus.filesystem`** — fully redundant with the host app's working-folder
+- **`noma.filesystem`** — fully redundant with the host app's working-folder
   file tools and the Linux sandbox VM. The plugin advertised "any path" access
   with no sandboxing, which conflicted with the host's safety story. Use the
   working folder you pick when starting a chat; for arbitrary shell + file
   access use the sandbox VM.
-- **`osaurus.git`** — fully redundant with the host app's working-folder git
+- **`noma.git`** — fully redundant with the host app's working-folder git
   tools (status, log, diff, branch). Pick a working folder and the agent gets
   these automatically. The planned write-tool / blame / grep / show additions
   were cancelled in favor of investing that effort in the host.
@@ -46,9 +46,9 @@ discoverable through the registry.
   suite; they will migrate to the envelope in a future minor release.
 
 - **Branding unified.** All catalog and dylib manifests now declare
-  `authors: ["Osaurus Team"]`. Display names dropped the `"Osaurus "` prefix
-  (`"Osaurus Time"` → `"Time"`, etc.). The `plugin_id` namespace
-  (`osaurus.<name>`) is unchanged.
+  `authors: ["Noma Team"]`. Display names dropped the `"Noma "` prefix
+  (`"Noma Time"` → `"Time"`, etc.). The `plugin_id` namespace
+  (`noma.<name>`) is unchanged.
 
 - **Single source of truth for catalog metadata.** The registry catalog files
   in `plugins/<id>.json` are now derived from each tool's embedded
@@ -59,11 +59,11 @@ discoverable through the registry.
 
 ### Per-tool highlights
 
-- **`osaurus.time`** — adds `parse_date`, `convert_timezone`, `add_duration`,
+- **`noma.time`** — adds `parse_date`, `convert_timezone`, `add_duration`,
   `diff_dates`, `list_timezones`. `format_date` finally accepts the date
   strings its description always claimed. Forces `en_US_POSIX` locale for
   `relative` mode unless `locale` is passed.
-- **`osaurus.fetch`** — SSRF guard blocks private/loopback/link-local/metadata
+- **`noma.fetch`** — SSRF guard blocks private/loopback/link-local/metadata
   IPs by default (`allow_private: true` to opt out). `max_bytes` cap (default
   10 MB) with explicit `truncated` flag. Every tool now returns `final_url`,
   `redirect_chain`, `protocol_version`, and headers. Bearer/Basic auth
@@ -71,7 +71,7 @@ discoverable through the registry.
   extractor returning `markdown`, `title`, `byline`, `excerpt`, `lang`,
   `word_count`. `download` rejects path separators / `..` / absolute paths in
   `filename`.
-- **`osaurus.search`** — pluggable API backends (Tavily, Brave Search API,
+- **`noma.search`** — pluggable API backends (Tavily, Brave Search API,
   Serper, Google CSE, Kagi, You.com) behind the secrets schema, with the
   free DDG → Brave → Bing scraping cascade as fallback. Per-result
   `published_date`, `source_domain`, `engine`, `rank`. Results deduplicated
@@ -79,7 +79,7 @@ discoverable through the registry.
   `page` pagination. Fixes `uddg=` redirect unwrapping in the DDG-lite path
   and the numeric-HTML-entity decoder. New `search_and_extract` runs search
   + Readability-fetch on the top N URLs in one call.
-- **`osaurus.browser`** — snapshots are now ARIA-YAML with inline `[E1]` refs
+- **`noma.browser`** — snapshots are now ARIA-YAML with inline `[E1]` refs
   for parity with Playwright MCP and Cursor's browser MCP. Adds
   `browser_tabs`, `browser_console_messages`, `browser_network_requests`,
   `browser_handle_dialog`, `browser_file_upload`, `browser_set_viewport`,

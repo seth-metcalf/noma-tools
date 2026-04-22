@@ -1,4 +1,4 @@
-# Changelog — osaurus.fetch
+# Changelog — noma.fetch
 
 ## 2.0.0
 
@@ -25,7 +25,7 @@
 - **Breaking**: `fetch_json` returns parsed JSON under `data.json`; if the body wasn't valid JSON, `data.json` is `null` and `data.body` carries the raw text. Previously the implementation would fall back to a stringified body silently.
 - **Hardened `download`.** Filenames are rejected if they contain `/`, `\`, `..`, or start with `.`/`~`. The resolved path is verified to remain inside `~/Downloads`.
 - **Custom URLSession per request** with a real `URLSessionDataDelegate`, replacing the previous shared-session no-delegate flow. This is what unlocks redirect tracking, byte caps, and protocol detection.
-- Plugin display name dropped the `"Osaurus "` prefix; authors set to `["Osaurus Team"]`.
+- Plugin display name dropped the `"Noma "` prefix; authors set to `["Noma Team"]`.
 
 ### Removed
 

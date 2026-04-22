@@ -1,8 +1,8 @@
 ---
-name: osaurus-fetch
+name: noma-fetch
 description: Teaches the agent how to use the HTTP fetch tools — JSON APIs, Readability HTML extraction, file downloads, with built-in SSRF and size limits.
 metadata:
-  author: Osaurus
+  author: Noma
   version: "2.0.0"
 ---
 
@@ -19,22 +19,22 @@ Lightweight HTTP client for grounding agent work in real web content. Hardened b
 
 ## When NOT to use
 
-- Pages that need login, JavaScript rendering, or interaction → use `osaurus.browser`.
-- Web search → use `osaurus.search` (then feed top URLs to `fetch_html`).
+- Pages that need login, JavaScript rendering, or interaction → use `noma.browser`.
+- Web search → use `noma.search` (then feed top URLs to `fetch_html`).
 - Reaching localhost / `127.0.0.1` / private LAN IPs → blocked by SSRF guard. Set `allow_private: true` only if the user explicitly asked for it.
 
 ## Canonical workflow
 
 ```text
-1. osaurus.search.search(query)           → list of URLs
-2. osaurus.fetch.fetch_html(url)          → { markdown, title, byline, ... }
+1. noma.search.search(query)           → list of URLs
+2. noma.fetch.fetch_html(url)          → { markdown, title, byline, ... }
 3. Reason over the markdown
 ```
 
 Or for APIs:
 
 ```text
-1. osaurus.fetch.fetch_json(url, headers, body)
+1. noma.fetch.fetch_json(url, headers, body)
 2. data is already parsed JSON in the response
 ```
 

@@ -1,8 +1,8 @@
 ---
-name: osaurus-time
+name: noma-time
 description: Teaches the agent how to use the time tools — current time, timezone conversion, parsing dates, formatting, date arithmetic.
 metadata:
-  author: Osaurus
+  author: Noma
   version: "2.0.0"
 ---
 
@@ -22,7 +22,7 @@ A small, pure-function toolkit for clock and calendar work. No network, no state
 
 - Sleeping/blocking the agent loop — these tools do not block.
 - Recurring schedules — use the host app's automation/Schedules surface.
-- Scheduling reminders — use `osaurus.reminders`.
+- Scheduling reminders — use `noma.reminders`.
 
 ## Canonical workflow
 
